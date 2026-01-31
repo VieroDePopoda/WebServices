@@ -1,0 +1,52 @@
+﻿@{
+	ViewBag.Title = "Index";
+	Layout = "_Layout";
+}
+@section scripts
+{
+	<script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+	<script src="~/Scripts/Home/Index.js"></script>
+}
+
+<link rel="stylesheet" href="~/Content/Site.css" />
+<div id="summaryDisplay" class="display">
+	<h4>Reservations</h4>
+	<table>
+		<thead>
+			<tr>
+				<th class="selectCol"></th>
+				<th class="nameCol">Name</th>
+				<th class="locationCol">Location</th>
+			</tr>
+		</thead>
+		<tbody id="tableBody">
+			<tr><td colspan="3">The data is loading</td></tr>
+		</tbody>
+	</table>
+	<div id="buttonContainer">
+		<button id="refresh">Refresh</button>
+		<button id="add">Add</button>
+		<button id="edit">Edit</button>
+		<button id="delete">Delete</button>
+	</div>
+</div>
+
+<div id="addDisplay" class="display">
+	<h4>Add New Reservation</h4>
+	<form id="addForm">
+		<input type="hidden" name="reservationId" value="0" />
+		<input name="clientName" />
+		<input name="location" />
+		<button id="submitAdd">Submit</button>
+	</form>
+</div>
+
+<div id="editDisplay" class="display">
+	<h4>Edit Reservation</h4>
+	<form id="editForm">
+		<input id="editReservationId" type="hidden" name="ReservationId" />
+		<p><label>Name:</label><input id="editClientName" name="ClientName" /></p>
+		<p><label>Location:</label><input id="editLocation" name="Location" /></p>
+	</form>
+	<button id="submitEdit" type="submit">Save</button>
+</div>
